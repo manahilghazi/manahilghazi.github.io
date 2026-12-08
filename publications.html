@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications and talks | Manahil Ghazi</title>
+<meta name="description" content="Journal articles, conference abstracts, invited talks and posters by Manahil Ghazi.">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="land land-pubs"><div class="wrap">
+  <span class="pill-label">Publications</span>
+  <h1>Publications <em>and talks</em></h1>
+  <p class="lede">Journal articles, conference abstracts, invited talks and posters. My name is in bold in each author list.</p>
+  <ul class="linklist" data-links></ul>
+</div></section>
+
+<section class="section" style="padding-top:1.5rem"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Choose what to show">
+    <button type="button" role="tab" aria-selected="true" data-show="tab-pubs"><span data-icon="layers"></span>Publications<span class="n" data-count="pubs"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-show="tab-talks"><span data-icon="talk"></span>Invited talks<span class="n" data-count="talks"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-show="tab-posters"><span data-icon="people"></span>Posters<span class="n" data-count="posters"></span></button>
+  </div>
+
+  <div id="tab-pubs" role="tabpanel">
+    <div class="listbox"><h2>Journal articles</h2><ul class="entries" data-list="pubs-articles"></ul></div>
+    <div class="listbox"><h2>Conference abstracts</h2><ul class="entries" data-list="pubs-abstracts"></ul></div>
+    <div class="listbox"><h2>In preparation</h2><ul class="entries" data-list="in-progress-brief"></ul></div>
+  </div>
+  <div id="tab-talks" role="tabpanel" hidden>
+    <div class="listbox"><h2>Invited talks</h2>
+      <p class="small draft-block"><span class="draft">No invited talks are listed on the current CV. Replace the entries below in js/data.js under "talks".</span></p>
+      <ul class="entries" data-list="talks"></ul></div>
+  </div>
+  <div id="tab-posters" role="tabpanel" hidden>
+    <div class="listbox"><h2>Poster presentations</h2><ul class="entries" data-list="posters"></ul></div>
+  </div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/bg.js"></script>
+</body>
+</html>
