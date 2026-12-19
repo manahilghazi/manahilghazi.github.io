@@ -20,7 +20,7 @@ window.SITE = {
   links: {
     uic: "https://chicago.medicine.uic.edu/bmg/profiles/ghazi-manahil/",
     linkedin: "https://www.linkedin.com/in/manahilghazi",
-    scholar: "",   // paste her Google Scholar profile URL
+    scholar: "https://scholar.google.com/citations?user=18QulBUAAAAJ&hl=en",
     orcid: ""      // paste her ORCID URL if she has one
   },
 
@@ -66,5 +66,5 @@ window.SITE = {
     // "looking for a postdoctoral position from late 2027"
   ],
 
-  updated: "November 2026"
+  updated: "December 2026"
 };
