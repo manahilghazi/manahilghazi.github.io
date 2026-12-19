@@ -28,7 +28,7 @@
     rgb2 = hexToRgb(cs.getPropertyValue("--amber")) || rgb2;
   }
   function makeCell(x, y, r) {
-    var a = Math.random() * Math.PI * 2, sp = 0.06 + Math.random() * 0.1;
+    var a = Math.random() * Math.PI * 2, sp = 0.078 + Math.random() * 0.13;
     return {
       x: x, y: y, r: r || 7 + Math.random() * 11,
       vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, cruise: sp,
