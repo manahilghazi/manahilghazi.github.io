@@ -149,8 +149,7 @@
     footer.innerHTML =
       '<div class="wrap"><div><a class="site-name" href="index.html"><span class="mono">' + esc(initials) + "</span>" + esc(S.name) + "</a>" +
       "<p>" + esc(S.role) + ", " + esc(S.institution) + "</p></div>" +
-      '<nav aria-label="Footer">' + pages.map(function (p) { return '<a href="' + p[0] + '">' + p[1] + "</a>"; }).join("") + "</nav>" +
-      '<p class="fine"><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a><br>Updated " + esc(S.updated) + "</p></div>";
+      '<p class="fine">&copy; ' + new Date().getFullYear() + " " + esc(S.name) + "</p></div>";
   }
 
   /* ---------- settings ---------- */

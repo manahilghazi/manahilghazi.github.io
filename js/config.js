@@ -64,7 +64,5 @@ window.SITE = {
     "preparing to defend my PhD in August 2027"
     // When she is ready to say so publicly, add:
     // "looking for a postdoctoral position from late 2027"
-  ],
-
-  updated: "December 2026"
+  ]
 };

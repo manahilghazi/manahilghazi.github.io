@@ -408,9 +408,8 @@ p { margin: 0 0 1.05em; max-width: var(--measure); color: var(--muted); }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding-block: 2.4rem 3rem; font-size: 0.92rem; color: var(--muted); background: color-mix(in srgb, var(--bg) 80%, transparent); }
-.site-footer .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) auto auto; gap: 1.5rem 4rem; align-items: start; }
+.site-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 4rem; align-items: end; }
 .site-footer p { margin: 0.6rem 0 0; font-size: 0.9rem; max-width: 36ch; }
-.site-footer nav { display: grid; grid-template-columns: repeat(2, auto); gap: 0.35rem 2rem; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--rose); }
 .site-footer .site-name { color: var(--ink); }
