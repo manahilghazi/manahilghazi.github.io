@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    Living background: a field of drifting cells.
    - Cells drift slowly and link up when they come close (signalling).
-   - Cells near the pointer connect to it and lean toward it.
+   - Cells near the pointer light up and link to it, but are not pulled.
    - Click or tap empty space and the nearest cell divides.
    Respects "reduce motion": draws one still frame and stops.
 ------------------------------------------------------------------ */
@@ -28,10 +28,10 @@
     rgb2 = hexToRgb(cs.getPropertyValue("--amber")) || rgb2;
   }
   function makeCell(x, y, r) {
-    var a = Math.random() * Math.PI * 2, sp = 0.12 + Math.random() * 0.22;
+    var a = Math.random() * Math.PI * 2, sp = 0.06 + Math.random() * 0.1;
     return {
       x: x, y: y, r: r || 7 + Math.random() * 11,
-      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, cruise: sp,
       nx: (Math.random() - 0.5) * 0.5, ny: (Math.random() - 0.5) * 0.5,
       ph: Math.random() * 6.28, born: 1, alt: Math.random() < 0.18
     };
@@ -79,16 +79,19 @@
       ctx.fillStyle = "rgba(" + col + "," + (0.2 + 0.25 * near) + ")"; ctx.fill();
     }
   }
-  function step() {
+  var last = 0;
+  function step(now) {
+    // Move by elapsed time, so speed is the same on 60 Hz and 120 Hz screens.
+    var k = last ? Math.min((now - last) / 16.67, 3) : 1;
+    last = now;
     if (++frame % 90 === 0) readColours();
     for (var i = 0; i < cells.length; i++) {
       var c = cells[i];
-      var dx = mouse.x - c.x, dy = mouse.y - c.y, d = Math.sqrt(dx * dx + dy * dy);
-      if (d < 170 && d > 24) { c.vx += dx / d * 0.006; c.vy += dy / d * 0.006; }
+      // After a division the two cells push apart, then ease back to cruising speed.
       var sp = Math.sqrt(c.vx * c.vx + c.vy * c.vy);
-      if (sp > 0.6) { c.vx *= 0.97; c.vy *= 0.97; }
-      c.x += c.vx; c.y += c.vy; c.ph += 0.02;
-      if (c.born < 1) c.born = Math.min(1, c.born + 0.03);
+      if (sp > c.cruise) { var f = Math.pow(0.985, k); c.vx *= f; c.vy *= f; }
+      c.x += c.vx * k; c.y += c.vy * k; c.ph += 0.02 * k;
+      if (c.born < 1) c.born = Math.min(1, c.born + 0.03 * k);
       if (c.x < -30) c.x = W + 30; if (c.x > W + 30) c.x = -30;
       if (c.y < -30) c.y = H + 30; if (c.y > H + 30) c.y = -30;
     }
@@ -121,7 +124,7 @@
     if (e.target.closest("a, button, input, textarea, [role=button], [role=tab]")) return;
     divide(e.clientX, e.clientY);
   });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && !still) requestAnimationFrame(step); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && !still) { last = 0; requestAnimationFrame(step); } });
   new MutationObserver(function () { readColours(); if (still) draw(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
   if (!still) requestAnimationFrame(step);
